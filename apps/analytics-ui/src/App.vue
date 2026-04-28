@@ -41,7 +41,7 @@ async function refreshDashboard() {
     DocumentApi.listDocuments(),
     AnalyticsApi.getOverviewMetrics(filters),
     AnalyticsApi.getTrendSeries(filters),
-    AnalyticsApi.getPropagationTree(filters.documentId, filters),
+    AnalyticsApi.getPropagationTree(filters.documentId ?? "", filters),
     AnalyticsApi.getTopUsers(filters),
     AnalyticsApi.getTopDocuments(filters)
   ]);

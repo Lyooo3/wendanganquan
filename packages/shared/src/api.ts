@@ -318,8 +318,12 @@ export const AnalyticsApi = {
     );
   },
   async getTopDocuments(_filters: AnalyticsFilter) {
-    return request<Array<{ id: number; title: string; visits: number; shares: number; depth: string }>>(
+    const data = await request<Array<{ id: number | string; title: string; visits: number; shares: number; depth: string }>>(
       "/api/analytics/top-documents"
     );
+    return data.map((item) => ({
+      ...item,
+      id: String(item.id)
+    }));
   }
 };
